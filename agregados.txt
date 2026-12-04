@@ -1,0 +1,35 @@
+# Direcciones que se frenan además de Hagezi Pro.
+# Una por renglón. Frena también todo lo que cuelga de ella (anuncios.ejemplo.com frena x.anuncios.ejemplo.com).
+# Antes de sumar una, se prueba que no rompa páginas comunes (entrar con Google o Facebook, videos, diarios,
+# tiendas). Lo que se probó y NO se suma, con el motivo, está al final.
+
+# Anuncios de Google
+adservice.google.com
+
+# Anuncios dentro de los videos de los diarios (el video sigue andando, probado en TN en vivo)
+imasdk.googleapis.com
+
+# Medición de visitas de Google (probado en diarios y tiendas: las páginas andan igual)
+googletagmanager.com
+
+# Medición de apps y juegos del celular
+control.kochava.com
+ogury.io
+i18n-pglstatp.com
+udc.yahoo.com
+smetrics.samsung.com
+nmetrics.samsung.com
+
+# Carteles de "aceptá las cookies" (la página anda igual, sin el cartel)
+cdn.cookielaw.org
+geolocation.onetrust.com
+consent.cookiebot.com
+consentcdn.cookiebot.com
+consent.trustarc.com
+sdk.privacy-center.org
+cdn.privacy-mgmt.com
+app.usercentrics.eu
+
+# NO se suman:
+#   connect.facebook.net  -> si se frena, el botón "Entrar con Facebook" de muchas páginas deja de abrir (probado).
+#   graph.facebook.com    -> lo usa "Entrar con Facebook" en las apps.

@@ -67,6 +67,19 @@ class Controles(unittest.TestCase):
         open(ruta, 'wb').write(b'123')
         self.assertTrue(any('roto' in p for p in cl.controlar(ruta)))
 
+    def test_agregados(self):
+        h = sorted(set(self.lista[:-1] + [fnv(b'anuncios.ejemplo.com')]))
+        ruta = escribir(self.dir, 'ag.bin', h)
+        self.assertEqual(cl.controlar(ruta, agregados=['anuncios.ejemplo.com']), [])
+        self.assertTrue(any('otra.ejemplo.com' in p for p in cl.controlar(ruta, agregados=['otra.ejemplo.com'])))
+
+    def test_agregados_del_archivo_no_tocan_canarios(self):
+        ag = cl.leer_agregados(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'agregados.txt'))
+        self.assertGreater(len(ag), 10)
+        for d in ag:
+            for c in CANARIES:
+                self.assertFalse(c == d or c.endswith('.' + d), f'{d} frenaría {c}, que tiene que andar')
+
     def test_sin_anterior_no_compara(self):
         nueva = escribir(self.dir, 's.bin', self.lista)
         self.assertEqual(cl.controlar(nueva, os.path.join(self.dir, 'no-existe.bin')), [])

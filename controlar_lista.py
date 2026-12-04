@@ -8,6 +8,7 @@ la placa sigue con la lista que ya tiene.
 Los mismos controles que hace la placa, más estrictos, para que una lista mala falle acá (donde se ve)
 y no en la placa en silencio.
 """
+import os
 import sys
 
 from build_blocklist import CANARIES, HASH_BYTES, fnv, norm
@@ -25,7 +26,13 @@ def leer(ruta):
     return [int.from_bytes(data[i:i + HASH_BYTES], 'little') for i in range(0, len(data), HASH_BYTES)]
 
 
-def controlar(nueva, anterior=None):
+def leer_agregados(ruta):
+    """Las direcciones de agregados.txt (sin comentarios ni renglones vacíos)."""
+    with open(ruta, encoding='utf-8') as f:
+        return [norm(l.split('#', 1)[0]) for l in f if l.split('#', 1)[0].strip()]
+
+
+def controlar(nueva, anterior=None, agregados=()):
     """Devuelve la lista de problemas (vacía = se puede publicar)."""
     problemas = []
     try:
@@ -46,6 +53,9 @@ def controlar(nueva, anterior=None):
     for c in CANARIES:
         if fnv(norm(c).encode()) in todas:
             problemas.append(f'bloquea {c}, que tiene que andar')
+    for d in agregados:
+        if fnv(d.encode()) not in todas:
+            problemas.append(f'falta {d}, de agregados.txt')
     if anterior:
         try:
             m = len(leer(anterior))
@@ -61,7 +71,9 @@ def main():
         print(__doc__); sys.exit(2)
     nueva = sys.argv[1]
     anterior = sys.argv[2] if len(sys.argv) > 2 else None
-    problemas = controlar(nueva, anterior)
+    ruta_ag = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'agregados.txt')
+    agregados = leer_agregados(ruta_ag) if os.path.exists(ruta_ag) else []
+    problemas = controlar(nueva, anterior, agregados)
     if problemas:
         print('NO SE PUBLICA:')
         for p in problemas:

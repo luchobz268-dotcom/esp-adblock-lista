@@ -29,10 +29,11 @@ jobs:
       - name: Pruebas de los controles
         run: python -m unittest -v test_controlar_lista
 
-      - name: Armar Hagezi Pro (falla si la fuente no responde)
+      - name: Armar Hagezi Pro + agregados.txt (falla si la fuente no responde)
         run: |
           python build_blocklist.py blocklist.bin \
             https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt \
+            agregados.txt \
             2>&1 | tee armado.txt
 
       - name: Bajar la publicada la semana pasada (si hay)
@@ -45,7 +46,7 @@ jobs:
         run: |
           n=$(( $(stat -c%s blocklist.bin) / 5 ))
           mkdir pub && cp blocklist.bin pub/
-          printf 'fecha=%s\ndirecciones=%s\nsha256=%s\nfuente=Hagezi Pro (wildcard/pro-onlydomains)\n' \
+          printf 'fecha=%s\ndirecciones=%s\nsha256=%s\nfuente=Hagezi Pro (wildcard/pro-onlydomains) + agregados.txt\n' \
             "$(date -u +%F)" "$n" "$(sha256sum blocklist.bin | cut -d' ' -f1)" > pub/lista.txt
           cd pub
           git init -q -b lista
