@@ -1,0 +1,4 @@
+fecha=2026-12-07
+direcciones=219651
+sha256=0a96e0c381c470b577aa184b6ee206fcc379b45c822f92b1ca6387fb50aae0c9
+fuente=Hagezi Pro (wildcard/pro-onlydomains) + agregados.txt
